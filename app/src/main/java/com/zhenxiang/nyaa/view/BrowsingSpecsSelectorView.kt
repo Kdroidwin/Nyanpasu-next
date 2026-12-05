@@ -79,7 +79,7 @@ class BrowsingSpecsSelectorView @JvmOverloads constructor(
     }
 
     private fun updateCategories(dataSource: ApiDataSource) {
-        categorySpinner.adapter = AppUtils.getCategoriesAdapter(context, dataSource, true)
+        categorySpinner.adapter = AppUtils.getCategoriesAdapter(context, dataSource)
         categories = dataSource.categories
     }
 

@@ -119,10 +119,9 @@ class AppUtils {
             )
         }
 
-        fun getCategoriesAdapter(context: Context, dataSource: ApiDataSource, forSpinner: Boolean): ArrayAdapter<ReleaseCategory> {
+        fun getCategoriesAdapter(context: Context, dataSource: ApiDataSource): ArrayAdapter<ReleaseCategory> {
             val adapter = CategoriesAdapter(
                 context,
-                if (forSpinner) R.layout.spinner_item else R.layout.spinner_dropdown_item,
                 dataSource.categories
             )
             adapter.setDropDownViewResource(R.layout.category_spinner_item)

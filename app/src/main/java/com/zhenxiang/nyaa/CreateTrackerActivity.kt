@@ -252,7 +252,7 @@ class CreateTrackerActivity : NyaaActivity() {
     }
 
     private fun setDataSource(apiDataSource: ApiDataSource) {
-        categoriesDropdown.setAdapter(AppUtils.getCategoriesAdapter(this, apiDataSource, false))
+        categoriesDropdown.setAdapter(AppUtils.getCategoriesAdapter(this, apiDataSource))
         categoriesDropdown.setText(AppUtils.getReleaseCategoryString(this, apiDataSource.categories[0]), false)
     }
 
