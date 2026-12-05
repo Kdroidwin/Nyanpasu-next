@@ -2,7 +2,6 @@ package com.zhenxiang.nyaa
 
 import android.content.Context
 import android.content.res.Configuration
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -28,7 +27,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class CreateTrackerActivity : AppCompatActivity() {
+class CreateTrackerActivity : NyaaActivity() {
 
     private val TAG = javaClass.name
 

@@ -1,7 +1,6 @@
 package com.zhenxiang.nyaa
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.core.view.WindowCompat
 import androidx.fragment.app.Fragment
@@ -13,7 +12,7 @@ import com.zhenxiang.nyaa.fragment.SettingsFragment
 import com.zhenxiang.nyaa.releasetracker.ReleaseTrackerBgWorker
 import com.zhenxiang.nyaa.util.UIModeUtils
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : NyaaActivity() {
 
     private lateinit var bottomNav : NavigationBarView
     private var activeFragment : Fragment? = null

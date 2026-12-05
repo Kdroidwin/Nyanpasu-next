@@ -9,6 +9,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.zhenxiang.nyaa.db.NyaaReleasePreview
+import com.zhenxiang.nyaa.api.CategoryIconBinder
 import java.text.DateFormat
 import java.util.*
 import androidx.annotation.ColorInt
@@ -51,6 +52,8 @@ class ReleasesListAdapter(private val showActions: Boolean = true): RecyclerView
     inner class DownloadItemViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         //private val id: TextView = view.findViewById(R.id.release_id)
         private val title: TextView = view.findViewById(R.id.release_title)
+        private val categoryIcon: android.widget.ImageView = view.findViewById(R.id.category_icon)
+        private val categoryName: TextView = view.findViewById(R.id.category_name)
         private val releaseDate: TextView = view.findViewById(R.id.release_date)
         private val magnetBtn: View = view.findViewById(R.id.magnet_btn)
         private val downloadBtn: View = view.findViewById(R.id.download_btn)
@@ -153,6 +156,8 @@ class ReleasesListAdapter(private val showActions: Boolean = true): RecyclerView
             itemData = item
             //id.text = item.id.toString()
             title.text = item.name
+            categoryName.text = AppUtils.getReleaseCategoryString(itemView.context, item.dataSourceSpecs.category)
+            CategoryIconBinder.bind(categoryIcon, item.dataSourceSpecs.category)
             releaseDate.text = releaseDate.context.getString(R.string.release_date,
                 DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.SHORT).format(Date(item.timestamp * 1000)))
         }

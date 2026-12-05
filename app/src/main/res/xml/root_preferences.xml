@@ -12,6 +12,17 @@
             app:title="@string/ui_mode_setting_title"
             app:useSimpleSummaryProvider="true" />
 
+        <Preference
+            app:key="@string/accent_color_key"
+            app:title="@string/accent_color_title"
+            app:summary="@string/accent_color_summary_default" />
+
+        <SwitchPreferenceCompat
+            app:key="@string/category_icons_key"
+            app:title="@string/category_icons_title"
+            app:summary="@string/category_icons_summary"
+            app:defaultValue="true" />
+
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/notifications_settings_title">

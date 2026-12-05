@@ -72,15 +72,28 @@
 
             <TextView
                 android:id="@+id/category"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
                 android:paddingBottom="@dimen/vertical_spacer_small"
                 android:textAppearance="@style/TextAppearance.Nyaasi.Details"
                 app:layout_constraintEnd_toEndOf="@id/release_title"
                 app:layout_constraintHorizontal_bias="0"
-                app:layout_constraintStart_toStartOf="@id/release_title"
+                app:layout_constraintStart_toEndOf="@id/category_icon"
+                app:layout_goneMarginStart="0dp"
                 app:layout_constraintTop_toBottomOf="@id/date"
                 tools:text="Category: Literature non English translated" />
+
+            <ImageView
+                android:id="@+id/category_icon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/category_all"
+                android:tint="?attr/colorPrimary"
+                app:layout_constraintStart_toStartOf="@id/release_title"
+                app:layout_constraintTop_toBottomOf="@id/date"
+                app:layout_constraintBottom_toBottomOf="@id/category" />
 
             <Button
                 android:id="@+id/add_to_tracker"

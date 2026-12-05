@@ -8,7 +8,6 @@ import android.util.Log
 import android.view.View
 import android.widget.*
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.WindowCompat
@@ -21,10 +20,12 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.revengeos.revengeui.utils.NavigationModeUtils
 import com.zhenxiang.nyaa.AppUtils
+import com.zhenxiang.nyaa.NyaaActivity
 import com.zhenxiang.nyaa.AppUtils.Companion.createPermissionRequestLauncher
 import com.zhenxiang.nyaa.R
 import com.zhenxiang.nyaa.ReleaseListParent
 import com.zhenxiang.nyaa.api.CommentsAdapter
+import com.zhenxiang.nyaa.api.CategoryIconBinder
 import com.zhenxiang.nyaa.api.NyaaPageProvider
 import com.zhenxiang.nyaa.api.ReleaseId
 import com.zhenxiang.nyaa.db.NyaaReleasePreview
@@ -46,7 +47,7 @@ import com.zhenxiang.nyaa.ext.collectInLifecycle
 import com.zhenxiang.nyaa.view.MarkdownWebView
 import com.zhenxiang.nyaa.util.UIModeUtils
 
-class NyaaReleaseActivity : AppCompatActivity() {
+class NyaaReleaseActivity : NyaaActivity() {
 
     private val TAG = javaClass.name
 
@@ -194,6 +195,8 @@ class NyaaReleaseActivity : AppCompatActivity() {
             }
 
             val category = findViewById<TextView>(R.id.category)
+            val categoryIcon = findViewById<ImageView>(R.id.category_icon)
+            CategoryIconBinder.bind(categoryIcon, nyaaRelease.dataSourceSpecs.category)
             category.text = AppUtils.getReleaseCategoryString(this, nyaaRelease.dataSourceSpecs.category)
 
             val date = findViewById<TextView>(R.id.date)

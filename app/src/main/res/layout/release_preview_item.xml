@@ -17,16 +17,41 @@
         android:layout_height="wrap_content"
         style="@style/Style.Nyaasi.ReleasePreviewTitle"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/release_date"
         app:layout_constraintEnd_toStartOf="@id/magnet_btn"
         app:layout_constraintStart_toStartOf="parent"
         tools:text="Random file with very long name" />
+
+    <ImageView
+        android:id="@+id/category_icon"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/category_all"
+        android:tint="?attr/colorPrimary"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/release_title" />
+
+    <TextView
+        android:id="@+id/category_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textSize="12sp"
+        android:textColor="?android:attr/textColorSecondary"
+        app:layout_constraintStart_toEndOf="@id/category_icon"
+        app:layout_constraintTop_toTopOf="@id/category_icon"
+        app:layout_constraintBottom_toBottomOf="@id/category_icon"
+        app:layout_goneMarginStart="0dp"
+        app:layout_constraintEnd_toEndOf="@id/release_title"
+        tools:text="Anime English translated" />
 
     <TextView
         android:id="@+id/release_date"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/release_title"
+        app:layout_constraintTop_toBottomOf="@id/category_name"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="@id/release_title"
         app:layout_constraintStart_toStartOf="parent"

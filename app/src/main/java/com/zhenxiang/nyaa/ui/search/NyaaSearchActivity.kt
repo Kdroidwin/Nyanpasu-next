@@ -1,6 +1,5 @@
 package com.zhenxiang.nyaa.ui.search
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import android.view.animation.Animation
@@ -20,6 +19,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.revengeos.revengeui.utils.NavigationModeUtils
 import com.zhenxiang.nyaa.R
+import com.zhenxiang.nyaa.NyaaActivity
 import com.zhenxiang.nyaa.ReleaseListParent
 import com.zhenxiang.nyaa.ReleasesListAdapter
 import com.zhenxiang.nyaa.api.*
@@ -35,7 +35,7 @@ import com.zhenxiang.nyaa.util.UIModeUtils
 import dev.chrisbanes.insetter.applyInsetter
 import kotlinx.coroutines.launch
 
-class NyaaSearchActivity : AppCompatActivity(), ReleaseListParent {
+class NyaaSearchActivity : NyaaActivity(), ReleaseListParent {
 
     private val viewModel: SearchViewModel by viewModels {
         SavedStateViewModelFactory(application, this)

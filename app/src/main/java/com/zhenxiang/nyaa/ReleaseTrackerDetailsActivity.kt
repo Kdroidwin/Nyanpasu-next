@@ -2,7 +2,6 @@ package com.zhenxiang.nyaa
 
 import android.app.Activity
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -29,7 +28,7 @@ import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.*
 
-class ReleaseTrackerDetailsActivity : AppCompatActivity(), ReleaseListParent {
+class ReleaseTrackerDetailsActivity : NyaaActivity(), ReleaseListParent {
 
     private lateinit var activityRoot: View
 

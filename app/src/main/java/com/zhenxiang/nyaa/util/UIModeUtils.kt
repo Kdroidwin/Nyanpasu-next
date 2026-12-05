@@ -9,8 +9,15 @@ import com.zhenxiang.nyaa.R
 class UIModeUtils {
 
     companion object {
-        fun updateUIMode(context: Context) {
-            AppCompatDelegate.setDefaultNightMode(getUiModeFromPref(context))
+        /**
+         * Returns true when AppCompat's night mode is unchanged and the caller must
+         * recreate its Activity to apply a preference-only theme change (Dark ↔ AMOLED).
+         */
+        fun updateUIMode(context: Context): Boolean {
+            val newMode = getUiModeFromPref(context)
+            val nightModeUnchanged = AppCompatDelegate.getDefaultNightMode() == newMode
+            AppCompatDelegate.setDefaultNightMode(newMode)
+            return nightModeUnchanged
         }
 
         fun applyActivityTheme(activity: Activity) {

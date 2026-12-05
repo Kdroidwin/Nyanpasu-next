@@ -3,6 +3,7 @@
 
     <!-- Generic -->
     <string name="close">Close</string>
+    <string name="save">Save</string>
     <string name="sorting_order">Order</string>
     <string name="view_all">View all</string>
     <string name="comma_word">, %1$s</string>
@@ -59,6 +60,17 @@
     <string name="category_real_life">Real life</string>
     <string name="category_photobooks_pictures">Real life Photobooks and Pictures</string>
     <string name="category_videos">Real life Videos</string>
+
+    <string name="accent_color_key">accent_color</string>
+    <string name="accent_color_title">Accent color</string>
+    <string name="accent_color_summary_default">Enter a custom HEX color, or reset to the default</string>
+    <string name="accent_color_dialog_message">Enter a six-digit HEX color code.</string>
+    <string name="accent_color_hint">#614CB9</string>
+    <string name="accent_color_invalid">Enter a valid code such as #614CB9</string>
+    <string name="accent_color_reset">Reset</string>
+    <string name="category_icons_key">category_icons</string>
+    <string name="category_icons_title">Category icons</string>
+    <string name="category_icons_summary">Show an icon beside each Nyaa and Sukebei category</string>
 
     <string name="connection_reset_error">Potential regional block detected</string>
     <string name="turn_on_regional_bypass">Bypass restrictions</string>

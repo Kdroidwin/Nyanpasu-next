@@ -125,7 +125,7 @@ class AppUtils {
                 if (forSpinner) R.layout.spinner_item else R.layout.spinner_dropdown_item,
                 dataSource.categories
             )
-            adapter.setDropDownViewResource(R.layout.spinner_dropdown_item)
+            adapter.setDropDownViewResource(R.layout.category_spinner_item)
             return adapter
         }
 
