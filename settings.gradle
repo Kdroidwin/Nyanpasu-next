@@ -5,9 +5,8 @@ dependencyResolutionManagement {
         mavenCentral()
 
         maven { url "https://jitpack.io" }
-        jcenter() // Warning: this repository is going to shut down soon
     }
 }
-rootProject.name = "Nyaa.si"
+rootProject.name = "Nyanpasu-next"
 include ':app'
 include ':revengeui'

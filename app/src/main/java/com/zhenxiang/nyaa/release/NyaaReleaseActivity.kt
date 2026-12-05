@@ -44,6 +44,7 @@ import java.util.*
 import androidx.recyclerview.widget.LinearSmoothScroller
 import com.zhenxiang.nyaa.ext.collectInLifecycle
 import com.zhenxiang.nyaa.view.MarkdownWebView
+import com.zhenxiang.nyaa.util.UIModeUtils
 
 class NyaaReleaseActivity : AppCompatActivity() {
 
@@ -78,6 +79,7 @@ class NyaaReleaseActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        UIModeUtils.applyActivityTheme(this)
         super.onCreate(savedInstanceState)
 
         if (savedInstanceState == null) {

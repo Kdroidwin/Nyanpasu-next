@@ -73,7 +73,7 @@
         android:textAppearance="@style/TextAppearance.Nyaasi.ReleasePreviewDate"
         tools:text="Latest release: Today" />
 
-    <it.gilvegliach.android.transparenttexttextview.TransparentTextTextView
+    <com.zhenxiang.nyaa.view.TransparentTextTextView
         android:id="@+id/new_releases_counter"
         android:layout_width="wrap_content"
         android:layout_marginStart="@dimen/release_preview_item_first_btn_start_margin"

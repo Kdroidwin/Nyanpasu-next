@@ -11,6 +11,7 @@ import com.zhenxiang.nyaa.fragment.LibraryFragment
 import com.zhenxiang.nyaa.fragment.ReleasesTrackerFragment
 import com.zhenxiang.nyaa.fragment.SettingsFragment
 import com.zhenxiang.nyaa.releasetracker.ReleaseTrackerBgWorker
+import com.zhenxiang.nyaa.util.UIModeUtils
 
 class MainActivity : AppCompatActivity() {
 
@@ -18,6 +19,7 @@ class MainActivity : AppCompatActivity() {
     private var activeFragment : Fragment? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        UIModeUtils.applyActivityTheme(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 

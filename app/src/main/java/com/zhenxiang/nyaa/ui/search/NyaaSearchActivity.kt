@@ -31,6 +31,7 @@ import com.zhenxiang.nyaa.model.SearchStatus
 import com.zhenxiang.nyaa.util.FooterAdapter
 import com.zhenxiang.nyaa.view.BrowsingSpecsSelectorView
 import com.zhenxiang.nyaa.widget.SwipedCallback
+import com.zhenxiang.nyaa.util.UIModeUtils
 import dev.chrisbanes.insetter.applyInsetter
 import kotlinx.coroutines.launch
 
@@ -49,6 +50,7 @@ class NyaaSearchActivity : AppCompatActivity(), ReleaseListParent {
         ReleaseListParent.setupStoragePermissionRequestLauncher(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        UIModeUtils.applyActivityTheme(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_nyaa_search)
 

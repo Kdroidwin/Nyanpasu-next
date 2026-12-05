@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.view.Window
 import androidx.fragment.app.DialogFragment
 import com.zhenxiang.nyaa.R
+import com.zhenxiang.nyaa.util.UIModeUtils
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -28,7 +29,12 @@ class CreateTrackerDialogFragment : DialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setStyle(STYLE_NO_TITLE, R.style.Theme_Nyaasi_CreateTrackerDialog)
+        val dialogTheme = if (UIModeUtils.isAmoledBlackEnabled(requireContext())) {
+            R.style.Theme_Nyaasi_Amoled_CreateTrackerDialog
+        } else {
+            R.style.Theme_Nyaasi_CreateTrackerDialog
+        }
+        setStyle(STYLE_NO_TITLE, dialogTheme)
 
         arguments?.let {
             username = it.getString(USERNAME)

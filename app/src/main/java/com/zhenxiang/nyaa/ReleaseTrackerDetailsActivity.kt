@@ -21,6 +21,7 @@ import com.zhenxiang.nyaa.releasetracker.ReleaseTrackerRepo
 import com.zhenxiang.nyaa.releasetracker.SubscribedTracker
 import com.zhenxiang.nyaa.releasetracker.SubscribedTrackerFormattedTexts
 import com.zhenxiang.nyaa.util.FooterAdapter
+import com.zhenxiang.nyaa.util.UIModeUtils
 import com.zhenxiang.nyaa.view.setTextOrGone
 import dev.chrisbanes.insetter.applyInsetter
 import kotlinx.coroutines.Dispatchers
@@ -36,6 +37,7 @@ class ReleaseTrackerDetailsActivity : AppCompatActivity(), ReleaseListParent {
     private val permissionRequestLauncher = ReleaseListParent.setupStoragePermissionRequestLauncher(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        UIModeUtils.applyActivityTheme(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_release_tracker_details)
         activityRoot = findViewById(R.id.release_tracker_details_activity_root)

@@ -13,3 +13,5 @@
 .externalNativeBuild
 .cxx
 local.properties
+/release-signing.properties
+/nyanpasu-next-release.p12

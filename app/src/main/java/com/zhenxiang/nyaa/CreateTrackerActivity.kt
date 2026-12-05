@@ -22,6 +22,7 @@ import com.revengeos.revengeui.utils.NavigationModeUtils
 import com.zhenxiang.nyaa.api.*
 import com.zhenxiang.nyaa.releasetracker.ReleaseTrackerViewModel
 import com.zhenxiang.nyaa.releasetracker.SubscribedTracker
+import com.zhenxiang.nyaa.util.UIModeUtils
 import dev.chrisbanes.insetter.applyInsetter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -73,6 +74,7 @@ class CreateTrackerActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        UIModeUtils.applyActivityTheme(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_tracker)
 

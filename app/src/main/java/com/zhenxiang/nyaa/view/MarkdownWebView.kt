@@ -32,6 +32,9 @@ class MarkdownWebView: WebView {
     constructor(context: Context, attrs: AttributeSet, defStyle: Int): super(context, attrs, defStyle)
 
     init {
+        settings.javaScriptEnabled = false
+        settings.allowFileAccessFromFileURLs = false
+        settings.allowUniversalAccessFromFileURLs = false
         if (BuildConfig.DEBUG) {
             setWebContentsDebuggingEnabled(true)
         }

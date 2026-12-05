@@ -2,6 +2,7 @@ package com.zhenxiang.nyaa.api
 
 import android.util.Log
 import com.zhenxiang.nyaa.AppUtils
+import com.zhenxiang.nyaa.BuildConfig
 import com.zhenxiang.nyaa.db.NyaaReleaseDetails
 import com.zhenxiang.nyaa.db.NyaaReleasePreview
 import com.zhenxiang.nyaa.model.SearchSpecsModel
@@ -49,7 +50,7 @@ class NyaaPageProvider {
 
                 NyaaReleaseDetails(releaseId, if (userName.isNullOrBlank()) null else userName, hash, descriptionMarkdown, comments)
             } catch(e: Exception) {
-                Log.w(TAG, e)
+                if (BuildConfig.DEBUG) Log.w(TAG, "Unable to load release details", e)
                 null
             }
         }
@@ -91,7 +92,7 @@ class NyaaPageProvider {
                 doc = Jsoup.connect(hostUrl + pathAndParams).get()
                 pageItems = doc.select("tr >td > a[href~=$releaseIdRegexString]")
             } catch (e: Exception) {
-                Log.e(TAG, "exception", e)
+                if (BuildConfig.DEBUG) Log.e(TAG, "Unable to load release page", e)
                 throw (e)
             }
 
@@ -116,7 +117,7 @@ class NyaaPageProvider {
                     val nyaaItem = NyaaReleasePreview(number, DataSourceSpecs(dataSource, category), title, magnetLink, timestamp, seeders, leechers, completed, releaseSize)
                     foundReleases.add(nyaaItem)
                 } catch (e: Exception) {
-                    Log.w(TAG, e)
+                    if (BuildConfig.DEBUG) Log.w(TAG, "Skipping an unreadable release row", e)
                 }
             }
             val endReached = doc.selectFirst("ul.pagination") == null || doc.selectFirst("ul.pagination > li.next.disabled") != null

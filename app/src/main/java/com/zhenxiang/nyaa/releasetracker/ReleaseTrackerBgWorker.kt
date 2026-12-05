@@ -42,7 +42,9 @@ class ReleaseTrackerBgWorker(appContext: Context, workerParams: WorkerParameters
                 }
                 val newReleasesOfTracker = getNewReleasesFromTracker(it)
                 if (newReleasesOfTracker.isNotEmpty()) {
-                    Log.w(TAG, "New releases found for $it")
+                    if (BuildConfig.DEBUG) {
+                        Log.d(TAG, "New releases found for a configured tracker")
+                    }
                     trackersWithNewReleases.add(it)
                     it.latestReleaseTimestamp = newReleasesOfTracker[0].timestamp
                     it.newReleasesCount += newReleasesOfTracker.size

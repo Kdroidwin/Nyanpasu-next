@@ -11,7 +11,7 @@ class ReleaseTrackerViewModel(application: Application) : AndroidViewModel(appli
 
     private val repo = ReleaseTrackerRepo(application)
 
-    val subscribedTrackerSearch = MutableLiveData<String>()
+    val subscribedTrackerSearch = MutableLiveData<String?>()
     private val preFilterSubscribedTrackers = repo.dao.getAllTrackersLive()
     val subscribedTrackers = Transformations.switchMap(subscribedTrackerSearch) { query ->
         if (query.isNullOrBlank()) {
