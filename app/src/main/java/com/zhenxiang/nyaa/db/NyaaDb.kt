@@ -8,7 +8,7 @@ import com.zhenxiang.nyaa.releasetracker.SubscribedTracker
 import com.zhenxiang.nyaa.releasetracker.SubscribedTrackerDao
 
 @Database(entities = [NyaaReleasePreview::class, NyaaReleaseDetails::class, NyaaSearchHistoryItem::class,
-    ViewedNyaaRelease::class, SavedNyaaRelease::class, SubscribedTracker::class], version = 3,
+    ViewedNyaaRelease::class, SavedNyaaRelease::class, SubscribedTracker::class], version = 4,
 )
 @TypeConverters(DbTypeConverters::class)
 abstract class NyaaDb : RoomDatabase() {
@@ -54,6 +54,14 @@ abstract class NyaaDb : RoomDatabase() {
             }
         }
 
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    "ALTER TABLE `NyaaReleasePreview` ADD COLUMN `listingStatus` INTEGER NOT NULL DEFAULT 0"
+                )
+            }
+        }
+
 
         @Volatile private var instance: NyaaDb? = null
         private val LOCK = Any()
@@ -66,6 +74,7 @@ abstract class NyaaDb : RoomDatabase() {
             NyaaDb::class.java, "local_nyaa.db")
             .addMigrations(MIGRATION_1_2)
             .addMigrations(MIGRATION_2_3)
+            .addMigrations(MIGRATION_3_4)
             .build()
     }
 }

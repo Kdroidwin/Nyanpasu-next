@@ -99,6 +99,10 @@ class ReleaseTrackerBgWorker(appContext: Context, workerParams: WorkerParameters
     }
 
     private fun generateNotif(id: Int, title: String, content: String, expandedText: String? = null) {
+        if (!NotificationManagerCompat.from(applicationContext).areNotificationsEnabled()) {
+            return
+        }
+
         val activityIntent = Intent(applicationContext, MainActivity::class.java)
         // Select releases tracker tab in bottom nav
         activityIntent.putExtra(MAIN_ACTIVITY_BOTTOM_NAV_SELECTED_ID, R.id.subscribedUsers)

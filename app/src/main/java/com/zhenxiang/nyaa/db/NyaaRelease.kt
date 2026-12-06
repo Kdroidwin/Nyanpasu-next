@@ -18,12 +18,21 @@ data class NyaaReleasePreview(
     val leechers: Int,
     val completed: Int,
     val releaseSize: String,
+    @ColumnInfo(defaultValue = "0") val listingStatus: Int = ListingStatus.NORMAL,
 ): Serializable {
     companion object {
         fun NyaaReleasePreview.getReleaseId(): ReleaseId {
             return ReleaseId(this.number, this.dataSourceSpecs.source)
         }
     }
+}
+
+object ListingStatus {
+    const val NORMAL = 0
+    const val TRUSTED = 1
+    const val REMAKE = 2
+    const val HIDDEN = 3
+    const val DELETED = 4
 }
 
 @Entity(foreignKeys = [

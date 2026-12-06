@@ -19,8 +19,8 @@ android {
         applicationId "com.zhenxiang.nyaa"
         minSdk 21
         targetSdk 33
-        versionCode 10
-        versionName "0.8.1"
+        versionCode 13
+        versionName "0.8.4"
 
         javaCompileOptions {
             annotationProcessorOptions {
@@ -100,7 +100,7 @@ dependencies {
     implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1'
     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.5.1'
 
-    def room_version = "2.4.3"
+    def room_version = "2.6.1"
 
     implementation("androidx.room:room-runtime:$room_version")
     annotationProcessor "androidx.room:room-compiler:$room_version"

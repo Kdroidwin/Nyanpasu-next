@@ -59,4 +59,9 @@
     <color name="error">#BA1B1B</color>
 
     <color name="color_background_dark">#0d0d0d</color>
+
+    <color name="listing_status_trusted">#2E7D32</color>
+    <color name="listing_status_remake">#C62828</color>
+    <color name="listing_status_hidden">#EF6C00</color>
+    <color name="listing_status_deleted">#757575</color>
 </resources>

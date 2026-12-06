@@ -71,6 +71,14 @@
     <string name="category_icons_key">category_icons</string>
     <string name="category_icons_title">Category icons</string>
     <string name="category_icons_summary">Show an icon beside each Nyaa and Sukebei category</string>
+    <string name="results_counts_key">show_results_counts</string>
+    <string name="results_counts_title">Show seeders and leechers in results</string>
+    <string name="results_counts_summary">Display seed and leech counts below each result</string>
+    <string name="result_seeders_description">%1$d seeders</string>
+    <string name="result_leechers_description">%1$d leechers</string>
+    <string name="status_colors_key">show_status_colors</string>
+    <string name="status_colors_title">Color trusted and flagged results</string>
+    <string name="status_colors_summary">Use status colors for trusted, remake, hidden, and deleted entries</string>
 
     <string name="connection_reset_error">Potential regional block detected</string>
     <string name="turn_on_regional_bypass">Bypass restrictions</string>

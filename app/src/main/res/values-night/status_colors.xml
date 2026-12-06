@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="listing_status_trusted">#81C784</color>
+    <color name="listing_status_remake">#EF9A9A</color>
+    <color name="listing_status_hidden">#FFB74D</color>
+    <color name="listing_status_deleted">#BDBDBD</color>
+</resources>

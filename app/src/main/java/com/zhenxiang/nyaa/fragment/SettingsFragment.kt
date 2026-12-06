@@ -1,20 +1,34 @@
 package com.zhenxiang.nyaa.fragment
 
+import android.Manifest
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.text.InputType
 import android.widget.EditText
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.SwitchPreferenceCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.zhenxiang.nyaa.R
 import com.zhenxiang.nyaa.util.AccentColorUtils
 import com.zhenxiang.nyaa.util.UIModeUtils
 
 class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedPreferenceChangeListener {
+
+    private val notificationPermissionRequest = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        preferenceManager.sharedPreferences?.edit()
+            ?.putBoolean(getString(R.string.releases_tracker_notification_key), granted)
+            ?.apply()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,6 +43,25 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.root_preferences, rootKey)
         updateAccentColorSummary()
+
+        findPreference<SwitchPreferenceCompat>(getString(R.string.releases_tracker_notification_key))
+            ?.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
+                if (newValue == true && !hasNotificationPermission()) {
+                    requestNotificationPermission()
+                    false
+                } else {
+                    true
+                }
+            }
+
+        // The notification setting is on by default. Ask when the user first
+        // opens settings so Android can register the app as notification-capable.
+        val notificationsEnabled = preferenceManager.sharedPreferences?.getBoolean(
+            getString(R.string.releases_tracker_notification_key), true
+        ) ?: true
+        if (notificationsEnabled && !hasNotificationPermission()) {
+            requestNotificationPermission()
+        }
     }
 
     override fun onPreferenceTreeClick(preference: Preference): Boolean {
@@ -73,6 +106,12 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                 // Recreate the host so the category spinner rebuilds its adapter.
                 requireActivity().recreate()
             }
+            getString(R.string.results_counts_key) -> {
+                requireActivity().recreate()
+            }
+            getString(R.string.status_colors_key) -> {
+                requireActivity().recreate()
+            }
         }
     }
 
@@ -80,6 +119,19 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         findPreference<Preference>(getString(R.string.accent_color_key))?.summary =
             AccentColorUtils.getStoredHex(requireContext())
                 ?: getString(R.string.accent_color_summary_default)
+    }
+
+    private fun hasNotificationPermission(): Boolean {
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(
+                requireContext(), Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            notificationPermissionRequest.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
 
     private fun showAccentColorDialog() {

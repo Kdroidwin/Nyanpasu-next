@@ -23,6 +23,18 @@
             app:summary="@string/category_icons_summary"
             app:defaultValue="true" />
 
+        <SwitchPreferenceCompat
+            app:key="@string/results_counts_key"
+            app:title="@string/results_counts_title"
+            app:summary="@string/results_counts_summary"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="@string/status_colors_key"
+            app:title="@string/status_colors_title"
+            app:summary="@string/status_colors_summary"
+            app:defaultValue="true" />
+
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/notifications_settings_title">

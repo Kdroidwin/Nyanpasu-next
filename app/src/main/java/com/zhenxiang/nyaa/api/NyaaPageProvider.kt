@@ -5,6 +5,7 @@ import com.zhenxiang.nyaa.AppUtils
 import com.zhenxiang.nyaa.BuildConfig
 import com.zhenxiang.nyaa.db.NyaaReleaseDetails
 import com.zhenxiang.nyaa.db.NyaaReleasePreview
+import com.zhenxiang.nyaa.db.ListingStatus
 import com.zhenxiang.nyaa.model.SearchSpecsModel
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
@@ -114,7 +115,15 @@ class NyaaPageProvider {
                     val completed = parentRow.select("td:nth-child(8)").text().toInt()
                     val releaseSize = parentRow.selectFirst("td:matches(^\\d*\\.?\\d* [a-zA-Z]+\$)")!!.text()
 
-                    val nyaaItem = NyaaReleasePreview(number, DataSourceSpecs(dataSource, category), title, magnetLink, timestamp, seeders, leechers, completed, releaseSize)
+                    val listingStatus = when {
+                        parentRow.hasClass("deleted") -> ListingStatus.DELETED
+                        parentRow.hasClass("warning") -> ListingStatus.HIDDEN
+                        parentRow.hasClass("danger") -> ListingStatus.REMAKE
+                        parentRow.hasClass("success") -> ListingStatus.TRUSTED
+                        else -> ListingStatus.NORMAL
+                    }
+
+                    val nyaaItem = NyaaReleasePreview(number, DataSourceSpecs(dataSource, category), title, magnetLink, timestamp, seeders, leechers, completed, releaseSize, listingStatus)
                     foundReleases.add(nyaaItem)
                 } catch (e: Exception) {
                     if (BuildConfig.DEBUG) Log.w(TAG, "Skipping an unreadable release row", e)

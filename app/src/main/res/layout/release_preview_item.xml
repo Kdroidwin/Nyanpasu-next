@@ -52,12 +52,47 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@id/category_name"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/release_stats"
         app:layout_constraintEnd_toEndOf="@id/release_title"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintHorizontal_bias="0"
         android:textAppearance="@style/TextAppearance.Nyaasi.ReleasePreviewDate"
         tools:text="Release date: Today" />
+
+    <LinearLayout
+        android:id="@+id/release_stats"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/release_date"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <TextView
+            android:id="@+id/release_seeders"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_seed_count"
+            android:drawablePadding="3dp"
+            android:gravity="center_vertical"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12sp"
+            tools:text="1,204" />
+
+        <TextView
+            android:id="@+id/release_leechers"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:drawableStart="@drawable/ic_leech_count"
+            android:drawablePadding="3dp"
+            android:gravity="center_vertical"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12sp"
+            tools:text="18" />
+    </LinearLayout>
 
     <ImageButton
         android:id="@+id/magnet_btn"
