@@ -38,7 +38,7 @@ jobs:
             exit 1
           fi
           "$sdkmanager_path" --version
-          yes 2>/dev/null | "$sdkmanager_path" --licenses >/dev/null
+          "$sdkmanager_path" --licenses < <(yes)
           "$sdkmanager_path" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Prepare signing key
